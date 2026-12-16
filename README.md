@@ -9,6 +9,13 @@ one CSV table with dotted column names. It is the entry for make.fun's
 [Fastest Nested JSON Flattener to Dotted CSV](https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce)
 bounty, where the least CPU time over the hidden cases wins.
 
+## Files
+
+* `main.ts` — the entry point make.fun's node22 runtime runs as `node main.ts`.
+  It is one line, `import './main.mjs';`, which keeps Node's TypeScript
+  type-stripping pass off the hot path.
+* `main.mjs` — the whole program, plain JavaScript, standard library only.
+
 ## Run it
 
 The program reads the one case in the input directory and writes the table to
@@ -57,8 +64,9 @@ cat /tmp/out/case.out
    its column index, each row line is produced by writing that row's cells into
    a single array of column width, joining it, and clearing only the cells
    that were touched.
-6. **A single output string.** The header and the row lines are joined once
-   and written with one `writeFileSync`.
+6. **A single output string.** The header and the row lines are concatenated
+   into one rope, where a run of empty cells is a slice of one precomputed
+   table of comma strings, and the rope is flattened once when it is written.
 
 ## Licence
 
